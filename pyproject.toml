@@ -1,0 +1,15 @@
+[project]
+name = "voyager"
+version = "1.0.0"
+description = "A personal travel and trip planning platform."
+authors = [
+    { name = "Zachary" }
+]
+readme = "README.md"
+requires-python = ">=3.8"
+
+[tool.setuptools]
+py-modules = []
+
+[project.scripts]
+start = "python travel_engine.py runserver"

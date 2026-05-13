@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | Voyager{% endblock %}
+
+{% block content %}
+
+<div class="container py-4">
+
+  <!-- ================= WELCOME ================= -->
+  <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-5">
+    <div>
+      <h2 class="fw-bold mb-1">
+        Welcome, <span class="text-primary">{{ request.user.username }}</span>
+      </h2>
+      <p class="text-muted mb-0">
+        Manage your trips and explore new adventures with Voyager
+      </p>
+    </div>
+
+    <!-- AI BUTTON -->
+    <a href="/ai-planner/" class="btn btn-outline-primary rounded-pill px-4 mt-3 mt-md-0">
+      AI Trip Planner
+    </a>
+  </div>
+
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-success rounded-3">{{ message }}</div>
+    {% endfor %}
+  {% endif %}
+
+  <!-- ================= MY BOOKINGS ================= -->
+  <div class="mb-5">
+    <h4 class="fw-semibold mb-4 border-bottom pb-2">
+      My Bookings
+    </h4>
+
+    {% if my_bookings %}
+    <div class="row g-4">
+      {% for booking in my_bookings %}
+      <div class="col-md-4">
+        <div class="card shadow-sm h-100 border-0 rounded-4">
+          <div class="card-body">
+            <h5 class="card-title fw-semibold mb-2">
+              {{ booking.trip.title }}
+            </h5>
+            <p class="card-text text-muted mb-3">
+              <strong>Destination:</strong> {{ booking.trip.destination }}<br>
+              <strong>Price:</strong> ₹{{ booking.trip.price }}
+            </p>
+            <span class="badge bg-light text-dark">
+              Booked on {{ booking.booked_at|date:"d M Y" }}
+            </span>
+            <div class="mt-3">
+              <a
+                href="{% url 'trips:cancel_booking' booking.id %}"
+                class="btn btn-outline-danger btn-sm rounded-pill w-100"
+                onclick="return confirm('Are you sure you want to cancel this trip?');"
+              >
+                Cancel Trip
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+      <p class="text-muted fst-italic">
+        You have not booked any trips yet.
+      </p>
+    {% endif %}
+  </div>
+
+  <hr class="my-5">
+  <!-- ================= APPROVED ENQUIRIES ================= -->
+<div class="mb-5">
+  <h4 class="fw-semibold mb-4 border-bottom pb-2">
+    Approved Enquiries
+  </h4>
+
+  {% if approved_enquiries %}
+  <div class="row g-4">
+    {% for enquiry in approved_enquiries %}
+    <div class="col-md-4">
+      <div class="card border-success h-100 rounded-4">
+        <div class="card-body">
+          <h5 class="fw-semibold">
+            {{ enquiry.destination }}
+          </h5>
+
+          <p class="text-muted mb-2">
+            <strong>Travel Date:</strong> {{ enquiry.travel_date }}<br>
+            <strong>People:</strong> {{ enquiry.people }}
+          </p>
+
+          <span class="badge bg-success">
+            Approved by Admin
+          </span>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+    <p class="text-muted fst-italic">
+      No approved enquiries yet.
+    </p>
+  {% endif %}
+</div>
+
+
+  <!-- ================= AVAILABLE TRIPS ================= -->
+  <div>
+    <h4 class="fw-semibold mb-4 border-bottom pb-2">
+      Available Trips
+    </h4>
+
+    {% if trips %}
+    <div class="row g-4">
+      {% for trip in trips %}
+      <div class="col-md-4">
+        <div class="card shadow-sm h-100 border-0 rounded-4">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title fw-semibold mb-2">
+              {{ trip.title }}
+            </h5>
+            <p class="card-text text-muted flex-grow-1">
+              <strong>Destination:</strong> {{ trip.destination }}<br>
+              <strong>Duration:</strong> {{ trip.duration_days }} days<br>
+              <strong>Price:</strong> ₹{{ trip.price }}
+            </p>
+            <a href="/trips/{{ trip.id }}/"
+               class="btn btn-primary rounded-pill mt-auto w-100">
+              View Details
+            </a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+      <p class="text-muted fst-italic">
+        No trips available right now.
+      </p>
+    {% endif %}
+  </div>
+
+</div>
+
+{% endblock %}
